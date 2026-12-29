@@ -1,0 +1,37 @@
+name: Go checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.27.x'
+      - name: Check formatting and dependencies
+        run: |
+          test -z "$(gofmt -l .)"
+          go mod tidy -diff
+          go mod verify
+      - name: Check Go and native UI lifetimes
+        run: go run github.com/egoist/mygo/cmd/mygo@v1.0.0-beta.18 vet .
+      - name: Test and build
+        run: |
+          go test -race ./...
+          go build ./...
+      - name: Cross-compile desktop examples
+        run: |
+          for os in linux windows; do
+            CGO_ENABLED=0 GOOS=$os GOARCH=amd64 go build ./cmd/gallery ./examples/hello
+          done

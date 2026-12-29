@@ -1,0 +1,7 @@
+* text=auto
+*.go text eol=lf
+*.md text eol=lf
+*.png binary
+*.ttf binary
+# Preserve the unmodified upstream license, including its CRLF line endings.
+fonts/OFL.txt -text -whitespace

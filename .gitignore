@@ -1,0 +1,8 @@
+/bin/
+/dist/
+/gallery
+/hello
+*.test
+*.out
+.DS_Store
+/node_modules/

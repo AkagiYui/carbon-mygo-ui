@@ -1,0 +1,13 @@
+Carbon for MyGo
+Copyright 2026 Carbon for MyGo contributors
+
+This independent Go project includes color data and icons derived from the
+Carbon Design System by IBM, licensed under the Apache License, Version 2.0.
+The original license is in third_party/Carbon-LICENSE. The Go generators
+convert the theme definitions and selected icons for native MyGo views.
+
+IBM Plex fonts are distributed under the SIL Open Font License 1.1.
+Copyright © 2017 IBM Corp. with Reserved Font Name "Plex".
+The full font license is in fonts/OFL.txt.
+
+See THIRD_PARTY_NOTICES.md for sources, versions and dependency licenses.
