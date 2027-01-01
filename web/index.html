@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+    <title>Carbon for MyGo</title>
+    <meta name="description" content="Try native Go components for MyGo in your browser. Explore four Carbon themes, 102 icons, interactive forms, data tables and the Go code behind each example.">
+    <link rel="canonical" href="https://akagiyui.github.io/carbon-mygo-ui/">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f62fe'/%3E%3Cpath fill='none' stroke='white' stroke-width='3' d='M24 10a10 10 0 1 0 0 12'/%3E%3C/svg%3E">
+    <meta name="theme-color" content="#161616">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Carbon for MyGo">
+    <meta property="og:title" content="Carbon for MyGo · Interactive gallery">
+    <meta property="og:description" content="Try native Go components for MyGo in your browser. Explore four Carbon themes, 102 icons, interactive forms, data tables and the Go code behind each example.">
+    <meta property="og:url" content="https://akagiyui.github.io/carbon-mygo-ui/">
+    <meta property="og:image" content="https://akagiyui.github.io/carbon-mygo-ui/social.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Carbon for MyGo — native Go components for MyGo, with the gallery’s blue wave motif.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Carbon for MyGo · Interactive gallery">
+    <meta name="twitter:description" content="Try four Carbon themes, 102 icons and interactive MyGo components with Go examples.">
+    <meta name="twitter:image" content="https://akagiyui.github.io/carbon-mygo-ui/social.png">
+    <meta name="twitter:image:alt" content="Carbon for MyGo — native Go components for MyGo, with the gallery’s blue wave motif.">
+    <style>
+      html, body { margin: 0; height: 100%; }
+      #mygo-loading {
+        position: fixed; inset: 0; display: grid; place-content: center;
+        padding: 24px; background: #f4f4f4; color: #161616; font: 16px/1.5 system-ui, sans-serif;
+      }
+      h1 { margin: 0; font-size: 32px; font-weight: 400; }
+      p { color: #525252; }
+      a { color: #0f62fe; }
+      nav { display: flex; gap: 24px; margin-top: 24px; font-size: 14px; }
+      progress { width: 100%; height: 6px; border: 0; accent-color: #0f62fe; }
+      @media (prefers-reduced-motion: reduce) { progress { display: none; } }
+    </style>
+  </head>
+  <body>
+    <main id="mygo-loading">
+      <h1>Carbon for MyGo</h1>
+      <p id="status" role="status">Enable JavaScript to open the interactive gallery.</p>
+      <progress aria-label="Loading gallery" hidden></progress>
+      <nav>
+        <a href="https://github.com/AkagiYui/carbon-mygo-ui">GitHub</a>
+        <a href="./licenses.txt">Licenses</a>
+      </nav>
+    </main>
+    <script src="./wasm_exec.@BUILD@.js"></script>
+    <script>
+      async function start() {
+        const status = document.querySelector("#status");
+        const progress = document.querySelector("progress");
+        status.textContent = "Loading the interactive gallery…";
+        progress.hidden = false;
+        try {
+          const response = await fetch("./gallery.@BUILD@.wasm.gz");
+          if (!response.ok) throw new Error("Gallery download failed: " + response.status);
+          // Static hosts may serve the .gz file as-is or decode it via Content-Encoding.
+          const bytes = new Uint8Array(await response.arrayBuffer());
+          let stream = new Blob([bytes]).stream();
+          if (bytes[0] === 0x1f && bytes[1] === 0x8b) {
+            stream = stream.pipeThrough(new DecompressionStream("gzip"));
+          }
+          const go = new Go();
+          const wasm = new Response(stream, { headers: { "Content-Type": "application/wasm" } });
+          const { instance } = await WebAssembly.instantiateStreaming(wasm, go.importObject);
+          await go.run(instance);
+        } catch (error) {
+          console.error(error);
+          progress.hidden = true;
+          status.textContent = "Could not load the gallery. Use a current browser with WebAssembly enabled. ";
+          const retry = document.createElement("a");
+          retry.href = "./";
+          retry.textContent = "Try again";
+          status.append(retry);
+        }
+      }
+      start();
+    </script>
+  </body>
+</html>

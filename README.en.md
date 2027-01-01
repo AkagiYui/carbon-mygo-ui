@@ -1,6 +1,6 @@
 # Carbon for MyGo
 
-[简体中文](README.md) · [Go API](https://pkg.go.dev/github.com/AkagiYui/carbon-mygo-ui) · [Release notes](https://github.com/AkagiYui/carbon-mygo-ui/releases/tag/v0.1.0)
+[Live demo](https://akagiyui.github.io/carbon-mygo-ui/) · [简体中文](README.md) · [Go API](https://pkg.go.dev/github.com/AkagiYui/carbon-mygo-ui) · [Release notes](https://github.com/AkagiYui/carbon-mygo-ui/releases/tag/v0.1.0)
 
 Build native [MyGo](https://mygo.run/) desktop interfaces with the [Carbon Design System](https://carbondesignsystem.com/). This independent community implementation uses Go, MyGo and [MyGoUI Headless](https://github.com/Cyenoch/mygoui/tree/v0.6.0/headless). It runs without a WebView, CSS or a JavaScript runtime.
 
@@ -17,6 +17,8 @@ go run github.com/AkagiYui/carbon-mygo-ui/cmd/gallery@v0.1.0
 ```
 
 Search the 17 pages, try the interactive table, switch between four themes and open **View code** on a component example. The gallery stores its sample data in memory.
+
+The [browser demo](https://akagiyui.github.io/carbon-mygo-ui/) compiles the same Go gallery to WebAssembly. To preview it locally, run `bash web/build.sh` from the repository root and serve `dist/web/` over HTTP.
 
 ## Use it in your project
 

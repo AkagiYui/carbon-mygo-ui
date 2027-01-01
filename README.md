@@ -1,6 +1,6 @@
 # Carbon for MyGo
 
-[English](README.en.md) · [Go API](https://pkg.go.dev/github.com/AkagiYui/carbon-mygo-ui) · [v0.1.0](https://github.com/AkagiYui/carbon-mygo-ui/releases/tag/v0.1.0) · [Apache-2.0](LICENSE)
+[在线演示](https://akagiyui.github.io/carbon-mygo-ui/) · [English](README.en.md) · [Go API](https://pkg.go.dev/github.com/AkagiYui/carbon-mygo-ui) · [v0.1.0](https://github.com/AkagiYui/carbon-mygo-ui/releases/tag/v0.1.0) · [Apache-2.0](LICENSE)
 
 用 Go 编写的 [Carbon Design System](https://carbondesignsystem.com/) 原生组件库，面向 [MyGo](https://mygo.run/) 桌面应用。控件使用 MyGo 的视图、信号、字体和绘制接口，交互基础来自 [MyGoUI Headless](https://github.com/Cyenoch/mygoui/tree/main/headless)。运行时不需要 Node.js、CSS 或 WebView。
 
@@ -26,7 +26,7 @@ go get github.com/AkagiYui/carbon-mygo-ui@v0.1.0
 go run github.com/AkagiYui/carbon-mygo-ui/cmd/gallery@v0.1.0
 ```
 
-在仓库根目录运行本地源码时，可用 `go run ./cmd/gallery`。
+在仓库根目录运行 `go run ./cmd/gallery` 可打开桌面示例。[浏览器版](https://akagiyui.github.io/carbon-mygo-ui/)由同一份 Go 代码编译成 WebAssembly。在本地运行 `bash web/build.sh`，再用静态 HTTP 服务器提供 `dist/web/` 目录即可预览。
 
 - 右上角可切换 White、Gray 10、Gray 90 和 Gray 100。左上角菜单可以收起侧栏。
 - 从左侧搜索组件，点 **View code** 查看当前示例的 Go 函数。点图标复制 Go 标识符，点色块复制十六进制颜色。
